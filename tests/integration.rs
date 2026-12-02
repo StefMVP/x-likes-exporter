@@ -468,9 +468,19 @@ kinds = ["bookmarks"]
     // Cover the second bookmark -> gate returns 3
     fs::write(
         vault.join("Reference/Two.md"),
-        "---\nsource: https://x.com/example/status/803\n---\n",
+        "---\nsource: https://x.com/example/status/803\ntags: [tools, x-bookmark]\n---\nSee also https://x.com/other/status/999999999\n",
     )
     .unwrap();
+    let (code, _, _) = run_cli(
+        &root,
+        &["pending", "--vault", vault.to_str().unwrap(), "--gate"],
+    );
+    assert_eq!(code, 3);
+
+    // Regression: seeding --from-vault must only read frontmatter sources (not incidental body links).
+    let (code, seeded, _) = run_cli(&root, &["import", "--from-vault", vault.to_str().unwrap()]);
+    assert_eq!(code, 0);
+    assert_eq!(seeded["bookmarks"], 2);
     let (code, _, _) = run_cli(
         &root,
         &["pending", "--vault", vault.to_str().unwrap(), "--gate"],
