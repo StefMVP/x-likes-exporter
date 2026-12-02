@@ -264,7 +264,7 @@ pub fn run_oauth_authorize(
         url_encode(&challenge),
     );
 
-    let listener = TcpListener::bind(("127.0.0.1", port))?;
+    let listener = bind_callback_listener(port)?;
     listener.set_nonblocking(true)?;
     eprintln!("Open this URL in a browser on this computer:\n\n{auth_url}\n");
     eprintln!("Waiting up to 5 minutes for callback on {redirect_uri}...");
@@ -370,4 +370,40 @@ pub fn run_oauth_authorize(
     };
     save_auth(auth_file, &record)?;
     Ok(record)
+}
+
+fn bind_callback_listener(port: u16) -> Result<TcpListener> {
+    TcpListener::bind(("127.0.0.1", port)).map_err(|err| {
+        if err.kind() == std::io::ErrorKind::AddrInUse {
+            format!(
+                "cannot bind OAuth callback listener on 127.0.0.1:{port}: address already in use. \
+                 Find what holds it with `ss -tlnp 'sport = :{port}'`, stop it, or pass `--port <PORT>` \
+                 if that callback URI is registered on your X app."
+            )
+            .into()
+        } else {
+            format!("cannot bind OAuth callback listener on 127.0.0.1:{port}: {err}").into()
+        }
+    })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn bind_callback_listener_reports_actionable_port_conflict() {
+        let held = TcpListener::bind(("127.0.0.1", 0)).expect("bind ephemeral port");
+        let port = held.local_addr().expect("local addr").port();
+
+        let err = bind_callback_listener(port)
+            .expect_err("occupied port should fail")
+            .to_string();
+        assert!(err.contains(&format!("127.0.0.1:{port}")), "got: {err}");
+        assert!(
+            err.contains(&format!("ss -tlnp 'sport = :{port}'")),
+            "got: {err}"
+        );
+        assert!(err.contains("--port"), "got: {err}");
+    }
 }
