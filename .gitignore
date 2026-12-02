@@ -1,12 +1,4 @@
-node_modules/
+/target
 .worktrees/
-data/
-proof/
-screenshots/
-.playwright-cli/
-*.tgz
-*.zip
-.env
-.env.*
-*-oauth.json
 *.tmp
+.DS_Store

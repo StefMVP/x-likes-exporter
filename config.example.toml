@@ -1,0 +1,56 @@
+# Example configuration for twitter-extractor
+# Copy to ~/.config/twitter-extractor/config.toml
+
+# Directory for merged archives and sync state (default: ~/.local/share/twitter-extractor)
+# data_dir = "~/.local/share/twitter-extractor"
+
+# OAuth 2.0 credentials file (default: ~/.config/twitter-extractor/x-oauth.json)
+# auth_file = "~/.config/twitter-extractor/x-oauth.json"
+
+# IANA time zone for daily snapshot filenames (default: UTC)
+time_zone = "America/Chicago"
+
+# Optional Markdown vault path for `pending --gate`
+# vault = "~/Notes"
+
+[sync]
+# Starting page size for incremental sync (5..=100).
+# Doubles automatically only if every post on a page is new.
+initial_page_size = 10
+
+# Hard budget cap on X API posts read per target in a single run.
+max_posts = 100
+
+# Hard cap on X API pages fetched per target in a single run.
+max_pages = 10
+
+# Stop incremental pagination once a page contains this many already-archived IDs.
+stop_after_known = 2
+
+# Also write daily compatibility snapshots under x-likes/YYYY-MM-DD.json and x-likes/latest.json.
+write_daily_snapshot = true
+
+[import]
+# Optional local files or directories merged when running `twitter-extractor import --use-config-sources`.
+# sources = [
+#   { path = "~/Downloads/x-archive/data/like.js", kind = "likes" },
+#   { path = "~/.local/share/twitter-extractor/incoming" },
+# ]
+
+# Optional output adapters triggered whenever new posts are synced or imported.
+#
+# [[sinks]]
+# type = "jsonl"
+# path = "~/.local/share/twitter-extractor/stream.jsonl"
+# kinds = ["likes", "bookmarks"]
+#
+# [[sinks]]
+# type = "markdown"
+# dir = "~/Notes/Inbox"
+# kinds = ["bookmarks"]
+# tag = "x-bookmark"
+#
+# [[sinks]]
+# type = "exec"
+# command = ["python3", "/path/to/my-hook.py"]
+# kinds = ["bookmarks"]
