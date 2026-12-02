@@ -234,8 +234,30 @@ pub fn read_vault_bookmarks(vault: &Path, posts: &mut Posts) -> Result<usize> {
             .and_then(|s| s.to_str())
             .unwrap_or_default();
 
-        for cap in STATUS_RE.captures_iter(&body) {
-            let full_url = &cap[0];
+        let frontmatter_sources: String = frontmatter
+            .lines()
+            .filter(|line| {
+                line.starts_with("source_url:")
+                    || line.starts_with("source:")
+                    || line.starts_with("x_bookmark_urls:")
+            })
+            .collect::<Vec<_>>()
+            .join("\n");
+
+        let mut urls: Vec<String> = STATUS_RE
+            .captures_iter(&frontmatter_sources)
+            .map(|cap| cap[0].to_owned())
+            .collect();
+        if urls.is_empty()
+            && let Some(cap) = STATUS_RE.captures(&body)
+        {
+            urls.push(cap[0].to_owned());
+        }
+
+        for full_url in urls {
+            let Some(cap) = STATUS_RE.captures(&full_url) else {
+                continue;
+            };
             let id = &cap[1];
             let author = full_url
                 .split('/')
