@@ -82,6 +82,17 @@ twitter-extractor import --source /path/to/x-archive/data/like.js
 twitter-extractor digest likes --limit 5
 ```
 
+## Compared with other tools
+
+| Tool | Setup | API cost | Runs on a schedule | Output |
+| --- | --- | --- | --- | --- |
+| **x-likes-exporter** | X developer app | Pay per post read; import is free | Yes | JSONL, Markdown, your script |
+| [X data archive](https://help.x.com/en/managing-your-account/accessing-your-x-data) | None | None | No | HTML, JSON |
+| [twitter-web-exporter](https://github.com/prinsss/twitter-web-exporter) | Userscript manager | None | No | JSON, CSV, HTML |
+| [X API](https://docs.x.com/x-api/getting-started/pricing) | X developer app and your code | Pay per post read | Your code | JSON |
+
+Use x-likes-exporter to keep a local copy up to date each day with few paid reads. For one full copy at no API cost, use the X data archive or twitter-web-exporter.
+
 ## Configure
 
 Put the settings in `~/.config/twitter-extractor/config.toml`. All settings are optional. See [config.example.toml](config.example.toml).
@@ -196,11 +207,14 @@ The script builds the binary and installs it in `~/.local/lib/twitter-extractor/
 
 </details>
 
-## Security
+<details>
+<summary><b>Security</b></summary>
 
 - The OAuth scopes are read-only. The `auth` flow uses PKCE and checks the `state` value. The callback listens on `127.0.0.1` only.
 - The token file, archives and sync state have mode `0600`.
 - An `exec` sink runs the command that you configure. Use only commands that you trust.
+
+</details>
 
 ## Develop
 
