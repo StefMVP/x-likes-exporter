@@ -5,89 +5,78 @@
 <title>x-likes-exporter hero</title>
 <link rel="stylesheet" href="hero.css">
 <style>
-  :root { --accent: #0c7abf; }
+  :root { --accent: #0c7abf; --heart: #f91880; }
   @media (prefers-color-scheme: dark) { :root { --accent: #4fb0e8; } }
-  body {
-    background:
-      radial-gradient(520px 380px at 70% 40%, color-mix(in oklab, var(--accent) 7%, transparent), transparent 70%),
-      var(--bg);
-  }
-  .feed-label { position: absolute; left: 560px; top: 46px; font-size: 13px; color: var(--ink-3); }
-  .feed-label b { color: var(--ink-2); font-weight: 600; }
-  .post { left: 560px; width: 320px; padding: 13px 16px 14px; }
-  .post .who { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink-3); }
-  .post .who b { color: var(--ink); font-weight: 600; }
-  .post .av { width: 22px; height: 22px; border-radius: 50%; background: color-mix(in oklab, var(--ink) 12%, transparent); }
-  .post .txt { margin-top: 7px; font-size: 14.5px; line-height: 1.38; color: var(--ink); }
-  .post.new { box-shadow: var(--shadow), inset 3px 0 0 var(--accent); }
-  .post.new .tag { margin-left: auto; font-size: 12px; font-weight: 600; color: var(--ink-2); }
-  .post.known { opacity: 0.55; }
-  .post.unread { opacity: 0.22; box-shadow: 0 0 0 1px var(--edge); background: transparent; }
-  .post .sk { margin-top: 9px; height: 8px; border-radius: 4px; background: color-mix(in oklab, var(--ink) 10%, transparent); }
-  .post .sk + .sk { width: 62%; margin-top: 7px; }
-  .mark { position: absolute; left: 560px; width: 320px; top: 300px; height: 0; border-top: 2px solid var(--accent); }
-  .mark span {
-    position: absolute; right: 0; top: -13px; padding: 4px 10px; border-radius: 6px;
-    font: 600 12px var(--mono); color: var(--accent); background: var(--card);
-    box-shadow: 0 0 0 1.5px var(--accent);
-  }
-  .word { font-feature-settings: "cv11"; }
-  .mark em { position: absolute; left: 0; top: -13px; padding: 4px 10px 4px 0; font-style: normal; font-size: 12.5px; color: var(--ink-2); background: var(--bg); }
-  .fade { position: absolute; left: 520px; width: 400px; top: 470px; height: 90px; background: linear-gradient(transparent, var(--bg)); }
-  .note { left: 944px; width: 296px; top: 168px; }
-  .note header { font-family: var(--mono); font-size: 11.5px; padding: 0 14px; color: var(--ink-2); }
-  .note pre { padding: 14px 16px 16px; font-size: 12.5px; line-height: 1.6; color: var(--ink); white-space: pre; overflow: hidden; }
-  .note pre .url { display: block; overflow: hidden; text-overflow: ellipsis; }
-  .note pre .k { color: var(--ink-3); }
-  .note .body { display: block; margin-top: 8px; font-family: var(--sans); font-size: 14px; line-height: 1.4; white-space: normal; }
-  .note-label { position: absolute; left: 944px; top: 136px; font-size: 13px; color: var(--ink-3); }
-  .note-label b { color: var(--ink-2); font-weight: 600; }
-  svg.links { position: absolute; left: 0; top: 0; width: 1280px; height: 560px; overflow: visible; }
-  .l { fill: none; stroke: var(--accent); stroke-width: 2.5; }
-  .l.soft { stroke-width: 1.5; stroke-dasharray: 3 5; opacity: 0.8; }
+  body { background: radial-gradient(640px 460px at 80% 50%, color-mix(in oklab, var(--accent) 10%, transparent), transparent 70%), var(--bg); }
+  .feed { position: absolute; left: 560px; top: 30px; width: 300px; }
+  .post { position: relative; display: grid; grid-template-columns: 36px 1fr; gap: 10px; padding: 14px; margin-bottom: 12px; background: var(--card); border-radius: 14px; box-shadow: var(--shadow); }
+  .av { width: 36px; height: 36px; border-radius: 50%; }
+  .ln { height: 8px; border-radius: 4px; background: color-mix(in oklab, var(--ink) 10%, transparent); margin-top: 7px; }
+  .ln.name { width: 40%; height: 9px; margin-top: 3px; background: color-mix(in oklab, var(--ink) 22%, transparent); }
+  .media { height: 78px; border-radius: 10px; margin-top: 10px; }
+  .acts { display: flex; gap: 18px; margin-top: 10px; }
+  .acts svg { width: 17px; height: 17px; }
+  .post.old { opacity: .38; filter: grayscale(1); }
+  .mark { position: absolute; left: 540px; width: 340px; top: 452px; border-top: 2px dashed var(--accent); }
+  .mark span { position: absolute; left: 0; top: 6px; font-size: 12.5px; font-weight: 600; color: var(--accent); }
+  svg.flow { position: absolute; left: 0; top: 0; width: 1280px; height: 560px; }
+  .notes { position: absolute; left: 950px; top: 150px; width: 250px; height: 260px; }
+  .note { position: absolute; width: 200px; height: 236px; padding: 18px; background: var(--card); border-radius: 12px; box-shadow: var(--shadow); }
+  .note .h { width: 60%; height: 11px; border-radius: 5px; background: color-mix(in oklab, var(--ink) 30%, transparent); }
+  .note .thumb { height: 62px; border-radius: 8px; margin-top: 14px; }
+  .note .ln { height: 7px; }
+  .count { position: absolute; right: 0; top: -14px; width: 44px; height: 44px; border-radius: 50%; background: var(--accent); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 16px; box-shadow: 0 10px 24px -6px color-mix(in oklab, var(--accent) 60%, transparent); }
 </style>
 </head>
 <body>
   <section class="copy">
     <div class="word">x-likes-exporter<span>.</span></div>
-    <h1>Keep your X likes and bookmarks.</h1>
-    <p class="sub">Sync reads the newest page and stops at posts it already has.</p>
+    <h1>Keep every post you liked.</h1>
+    <p class="sub">Likes and bookmarks become local notes. Each sync stops at the last one you have.</p>
   </section>
 
-  <div class="feed-label"><b>X bookmarks</b> &middot; newest first</div>
-
-  <div class="card post new" style="top:76px">
-    <div class="who"><i class="av"></i><b>@example</b><span class="tag">new</span></div>
-    <div class="txt">Thread: turn saved posts into notes you will read again.</div>
-  </div>
-  <div class="card post new" style="top:186px">
-    <div class="who"><i class="av"></i><b>@sample_lab</b><span class="tag">new</span></div>
-    <div class="txt">Cost per read: a worked example for API budgets.</div>
-  </div>
-
-  <div class="mark"><span>hit_known_watermark</span></div>
-
-  <div class="card post known" style="top:322px">
-    <div class="who"><i class="av"></i><b>@demo_studio</b></div>
-    <div class="sk"></div><div class="sk"></div>
-  </div>
-  <div class="card post unread" style="top:416px">
-    <div class="who"><i class="av"></i>not read</div>
-    <div class="sk"></div><div class="sk"></div>
-  </div>
-  <div class="fade"></div>
-
-  <svg class="links" viewBox="0 0 1280 560" aria-hidden="true">
-    <path class="l" d="M880 120 C 916 120, 906 230, 936 230"/>
-    <path class="l soft" d="M880 230 C 906 230, 910 244, 936 244"/>
-    <path d="M928 224 L938 230 L928 236" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <svg class="flow" viewBox="0 0 1280 560" aria-hidden="true">
+    <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/></marker></defs>
+    <g fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" marker-end="url(#a)">
+      <path d="M862 100 C 910 100, 910 220, 944 230"/>
+      <path d="M862 228 C 905 228, 912 252, 944 262"/>
+      <path d="M862 340 C 910 340, 910 300, 944 294"/>
+    </g>
   </svg>
 
-  <div class="note-label"><b>notes/Inbox</b> &middot; Markdown sink</div>
-  <div class="card note">
-    <header>x-bookmarks-1990000000000000211.md</header>
-    <pre class="mono"><span class="url"><span class="k">source_url:</span> https://x.com/example/status/1990000000000000211</span><span class="k">author:</span> example
-<span class="k">tags:</span> [x-bookmark]<span class="body">Thread: turn saved posts into notes you will read again.</span></pre>
+  <div class="feed">
+    <div class="post">
+      <div class="av" style="background:linear-gradient(135deg,#f6a54b,#e4572e)"></div>
+      <div><div class="ln name"></div><div class="ln" style="width:92%"></div><div class="ln" style="width:70%"></div>
+        <div class="acts"><svg viewBox="0 0 24 24"><path fill="var(--heart)" d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 3 5 6.6 5c2 0 3.4 1.1 4.4 2.5C12 6.1 13.4 5 15.4 5 19 5 21 8.6 19.6 11.8 17.5 16.4 12 21 12 21z"/></svg></div></div>
+    </div>
+    <div class="post">
+      <div class="av" style="background:linear-gradient(135deg,#6ee7b7,#0f766e)"></div>
+      <div><div class="ln name"></div><div class="ln" style="width:80%"></div>
+        <div class="media" style="background:linear-gradient(160deg,#a5d8ff 0%,#4f9ee8 45%,#1e3a8a 100%)"></div>
+        <div class="acts"><svg viewBox="0 0 24 24"><path fill="var(--accent)" d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"/></svg></div></div>
+    </div>
+    <div class="post">
+      <div class="av" style="background:linear-gradient(135deg,#c4b5fd,#4338ca)"></div>
+      <div><div class="ln name"></div><div class="ln" style="width:88%"></div><div class="ln" style="width:52%"></div>
+        <div class="acts"><svg viewBox="0 0 24 24"><path fill="var(--heart)" d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 3 5 6.6 5c2 0 3.4 1.1 4.4 2.5C12 6.1 13.4 5 15.4 5 19 5 21 8.6 19.6 11.8 17.5 16.4 12 21 12 21z"/></svg></div></div>
+    </div>
+    <div class="post old" style="margin-top:40px">
+      <div class="av" style="background:#999"></div>
+      <div><div class="ln name"></div><div class="ln" style="width:76%"></div></div>
+    </div>
+  </div>
+  <div class="mark"><span>already saved, sync stops</span></div>
+
+  <div class="notes">
+    <div class="note" style="left:34px;top:18px;transform:rotate(5deg);opacity:.75"></div>
+    <div class="note" style="left:18px;top:10px;transform:rotate(2deg);opacity:.9"></div>
+    <div class="note" style="left:0;top:0">
+      <div class="h"></div>
+      <div class="thumb" style="background:linear-gradient(160deg,#a5d8ff 0%,#4f9ee8 45%,#1e3a8a 100%)"></div>
+      <div class="ln" style="width:94%;margin-top:14px"></div><div class="ln" style="width:80%"></div><div class="ln" style="width:62%"></div><div class="ln" style="width:40%;background:color-mix(in oklab,var(--accent) 35%,transparent)"></div>
+    </div>
+    <div class="count">+3</div>
   </div>
 </body>
 </html>

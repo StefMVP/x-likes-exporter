@@ -1,6 +1,6 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/readme/banner-dark.webp">
-  <img src="docs/readme/banner-light.webp" width="100%" alt="Two new X bookmarks above the known-post watermark go to a Markdown note in notes/Inbox. Sync stops at hit_known_watermark and does not read older posts">
+  <img src="docs/readme/banner-light.webp" width="100%" alt="Liked and bookmarked posts become local notes. Sync stops at the first post that is already saved">
 </picture>
 
 # x-likes-exporter
