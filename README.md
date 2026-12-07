@@ -1,15 +1,11 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/readme/banner-dark.webp">
-  <img src="docs/readme/banner-light.webp" width="100%" alt="twitter-extractor sync all reads one page of 10 likes and 10 bookmarks, stops at known posts and sends 5 new posts to a JSONL sink, next to a Markdown note made from a bookmark">
+  <img src="docs/readme/banner-light.webp" width="100%" alt="Two new X bookmarks above the known-post watermark go to a Markdown note in notes/Inbox. Sync stops at hit_known_watermark and does not read older posts">
 </picture>
 
 # x-likes-exporter
 
 Sync your X likes and bookmarks to a local archive with one Rust binary. Import X archives at no API cost.
-
-<p align="center">
-  <img src="docs/readme/demo.webp" alt="Import an archive, sync new posts, list pending bookmarks, export them as Markdown notes" width="100%">
-</p>
 
 ## Why
 
@@ -22,28 +18,10 @@ Sync your X likes and bookmarks to a local archive with one Rust binary. Import 
 
 The X API counts each post that you read, and the likes and bookmarks endpoints have no `since_id`. A daily export that asks for 100 posts reads 100 posts, also when only 3 are new.
 
-<table>
-  <tr>
-    <td align="center" width="50%">
-      <picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/sync-dark.png"><img src="docs/readme/sync-light.png" alt="Sync reads one page of 10 posts for each kind and stops at known posts"></picture>
-      <br><b>Sync</b><br><sub>Stops at known posts</sub>
-    </td>
-    <td align="center" width="50%">
-      <picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/import-dark.png"><img src="docs/readme/import-light.png" alt="Import of an X archive like.js file and a saved bookmarks page"></picture>
-      <br><b>Import</b><br><sub>Archives at no cost</sub>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" width="50%">
-      <picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/pending-dark.png"><img src="docs/readme/pending-light.png" alt="Pending bookmarks that no note in the vault covers"></picture>
-      <br><b>Pending</b><br><sub>Bookmarks without notes</sub>
-    </td>
-    <td align="center" width="50%">
-      <picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/notes-dark.png"><img src="docs/readme/notes-light.png" alt="A Markdown note with frontmatter, made from a bookmark"></picture>
-      <br><b>Notes</b><br><sub>Markdown with frontmatter</sub>
-    </td>
-  </tr>
-</table>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/sync-reads-dark.webp">
+  <img src="docs/readme/sync-reads-light.webp" width="100%" alt="A daily export of 100 posts reads 100 posts to find 3 new ones. twitter-extractor sync likes reads 10 posts, 3 new and 7 known, and stops with hit_known_watermark">
+</picture>
 
 ## Quick start
 
@@ -168,6 +146,11 @@ A directory source is read recursively. The file name selects the kind: it must 
 <details>
 <summary><b>Vault notes</b></summary>
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/pending-dark.webp">
+  <img src="docs/readme/pending-light.webp" width="100%" alt="pending lists 8 of 11 archived bookmarks that no vault note covers. pending --gate exits 0 when bookmarks wait and 3 when none wait">
+</picture>
+
 `pending` and `status` read the `Inbox`, `Ideas`, `Projects` and `Reference` folders of the vault. If none exist, they read the full vault. A note covers a post when a `source_url:`, `source:` or `x_bookmark_urls:` line in its frontmatter has the post URL. When these lines have no post URL and the frontmatter has `x-bookmark`, the first post URL in the body covers the post.
 
 </details>
@@ -214,10 +197,11 @@ The script builds the binary and installs it in `~/.local/lib/twitter-extractor/
 ```sh
 cargo test --locked
 cargo clippy --all-targets -- -D warnings
-uv run scripts/readme_media.py            # README images; needs jq, Chromium, ImageMagick, ffmpeg
+(cd docs/readme/hero && design media media.toml)      # README hero, light and dark
+(cd docs/readme/figures && design media media.toml)   # README figures
 ```
 
-The tests and the README images use a local fake X API. They do not call X.
+The tests use a local fake X API. They do not call X.
 
 ## License
 

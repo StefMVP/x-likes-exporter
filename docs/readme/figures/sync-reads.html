@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>sync reads</title>
+<link rel="stylesheet" href="../hero/hero.css">
+<style>
+  :root { --accent: #0c7abf; }
+  @media (prefers-color-scheme: dark) { :root { --accent: #4fb0e8; } }
+  html, body { width: 1200px; height: 704px; }
+  .run { left: 48px; width: 1104px; padding: 24px 30px 26px; }
+  .run .top { display: flex; align-items: baseline; }
+  .run .name { font-size: 18px; font-weight: 600; }
+  .run .name.mono { font-size: 17px; }
+  .run .num { margin-left: auto; font-size: 40px; font-weight: 680; letter-spacing: -0.02em; }
+  .run .num small { margin-left: 8px; font-size: 14px; font-weight: 500; color: var(--ink-3); letter-spacing: 0; }
+  .g { display: grid; grid-template-columns: repeat(25, 30px); gap: 10px; margin-top: 18px; }
+  .g i { width: 30px; height: 30px; border-radius: 6px; }
+  .g .r, .g .k { background: color-mix(in oklab, var(--ink) 20%, transparent); }
+  .g .n { background: var(--accent); }
+  .g .u { box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--ink) 11%, transparent); }
+  .row { display: flex; gap: 24px; align-items: flex-start; }
+  .legend { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 15px; color: var(--ink-2); }
+  .legend span { display: inline-flex; align-items: center; gap: 8px; }
+  .legend i { width: 14px; height: 14px; border-radius: 4px; }
+  .legend code { font-family: var(--mono); font-size: 14px; color: var(--ink); }
+  .before { top: 28px; opacity: 0.85; }
+  .after { top: 362px; box-shadow: 0 0 0 2px var(--accent), 0 24px 48px -14px color-mix(in oklab, var(--accent) 40%, transparent); }
+  .after .num { color: var(--accent); }
+</style></head>
+<body>
+  <div class="card run before">
+    <div class="top"><span class="name">Daily export of 100 posts</span><span class="num">100<small>posts read</small></span></div>
+    <div class="g" data-kind="export"></div>
+    <div class="legend"><span><i style="background:color-mix(in oklab, var(--ink) 20%, transparent)"></i>read and paid</span><span>3 of them are new</span></div>
+  </div>
+  <div class="card run after">
+    <div class="top"><span class="name mono">twitter-extractor sync likes</span><span class="num">10<small>posts read</small></span></div>
+    <div class="g" data-kind="sync"></div>
+    <div class="legend"><span><i style="background:var(--accent)"></i>3 new</span><span><i style="background:color-mix(in oklab, var(--ink) 20%, transparent)"></i>7 known</span><span>then <code>hit_known_watermark</code></span></div>
+  </div>
+  <script>
+    for (const g of document.querySelectorAll(".g")) {
+      for (let i = 0; i < 100; i++) {
+        const c = document.createElement("i");
+        c.className = g.dataset.kind === "export" ? "r" : i < 3 ? "n" : i < 10 ? "k" : "u";
+        g.append(c);
+      }
+    }
+  </script>
+</body></html>

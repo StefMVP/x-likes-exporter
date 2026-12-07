@@ -7,53 +7,87 @@
 <style>
   :root { --accent: #0c7abf; }
   @media (prefers-color-scheme: dark) { :root { --accent: #4fb0e8; } }
-  .sync { left: 48px; top: 64px; width: 600px; }
-  .sync table { width: 100%; border-collapse: collapse; font-size: 14px; }
-  .sync th { text-align: right; font-weight: 500; color: var(--ink-3); font-size: 12px; padding: 12px 18px 6px; }
-  .sync th:first-child, .sync th:last-child { text-align: left; }
-  .sync td { padding: 12px 18px; border-top: 1px solid var(--rule); text-align: right; font-variant-numeric: tabular-nums; color: var(--ink-2); }
-  .sync td:first-child { text-align: left; color: var(--ink); font-weight: 600; }
-  .sync td:last-child { text-align: left; }
-  .sync td.new { color: var(--accent); font-weight: 650; }
-  .sync td code { font-family: var(--mono); font-size: 13px; color: var(--ok); }
-  .total { display: flex; align-items: center; gap: 10px; padding: 12px 18px; border-top: 1px solid var(--rule); background: color-mix(in oklab, var(--accent) 6%, transparent); font-size: 14px; color: var(--ink-2); }
-  .total b { color: var(--ink); font-weight: 600; }
-  .total .end { margin-left: auto; font-family: var(--mono); font-size: 13px; color: var(--ink-3); }
-  .note { left: 112px; top: 292px; width: 560px; }
-  .note .mono { padding: 12px 18px; font-size: 13px; }
+  body {
+    background:
+      radial-gradient(520px 380px at 70% 40%, color-mix(in oklab, var(--accent) 7%, transparent), transparent 70%),
+      var(--bg);
+  }
+  .feed-label { position: absolute; left: 560px; top: 46px; font-size: 13px; color: var(--ink-3); }
+  .feed-label b { color: var(--ink-2); font-weight: 600; }
+  .post { left: 560px; width: 320px; padding: 13px 16px 14px; }
+  .post .who { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink-3); }
+  .post .who b { color: var(--ink); font-weight: 600; }
+  .post .av { width: 22px; height: 22px; border-radius: 50%; background: color-mix(in oklab, var(--ink) 12%, transparent); }
+  .post .txt { margin-top: 7px; font-size: 14.5px; line-height: 1.38; color: var(--ink); }
+  .post.new { box-shadow: var(--shadow), inset 3px 0 0 var(--accent); }
+  .post.new .tag { margin-left: auto; font-size: 12px; font-weight: 600; color: var(--ink-2); }
+  .post.known { opacity: 0.55; }
+  .post.unread { opacity: 0.22; box-shadow: 0 0 0 1px var(--edge); background: transparent; }
+  .post .sk { margin-top: 9px; height: 8px; border-radius: 4px; background: color-mix(in oklab, var(--ink) 10%, transparent); }
+  .post .sk + .sk { width: 62%; margin-top: 7px; }
+  .mark { position: absolute; left: 560px; width: 320px; top: 300px; height: 0; border-top: 2px solid var(--accent); }
+  .mark span {
+    position: absolute; right: 0; top: -13px; padding: 4px 10px; border-radius: 6px;
+    font: 600 12px var(--mono); color: var(--accent); background: var(--card);
+    box-shadow: 0 0 0 1.5px var(--accent);
+  }
+  .word { font-feature-settings: "cv11"; }
+  .mark em { position: absolute; left: 0; top: -13px; padding: 4px 10px 4px 0; font-style: normal; font-size: 12.5px; color: var(--ink-2); background: var(--bg); }
+  .fade { position: absolute; left: 520px; width: 400px; top: 470px; height: 90px; background: linear-gradient(transparent, var(--bg)); }
+  .note { left: 944px; width: 296px; top: 168px; }
+  .note header { font-family: var(--mono); font-size: 11.5px; padding: 0 14px; color: var(--ink-2); }
+  .note pre { padding: 14px 16px 16px; font-size: 12.5px; line-height: 1.6; color: var(--ink); white-space: pre; overflow: hidden; }
+  .note pre .url { display: block; overflow: hidden; text-overflow: ellipsis; }
+  .note pre .k { color: var(--ink-3); }
+  .note .body { display: block; margin-top: 8px; font-family: var(--sans); font-size: 14px; line-height: 1.4; white-space: normal; }
+  .note-label { position: absolute; left: 944px; top: 136px; font-size: 13px; color: var(--ink-3); }
+  .note-label b { color: var(--ink-2); font-weight: 600; }
+  svg.links { position: absolute; left: 0; top: 0; width: 1280px; height: 560px; overflow: visible; }
+  .l { fill: none; stroke: var(--accent); stroke-width: 2.5; }
+  .l.soft { stroke-width: 1.5; stroke-dasharray: 3 5; opacity: 0.8; }
 </style>
 </head>
 <body>
   <section class="copy">
-    <div class="mark"><i>x</i>x-likes-exporter</div>
+    <div class="word">x-likes-exporter<span>.</span></div>
     <h1>Keep your X likes and bookmarks.</h1>
-    <p class="sub">Sync stops at posts it already has, so a daily run reads few paid posts.</p>
-    <div class="proof">
-      <div><b>10</b><span>posts on first page</span></div>
-      <div><b>100</b><span>post cap per run</span></div>
-      <div><b>0</b><span>API calls to import</span></div>
-    </div>
+    <p class="sub">Sync reads the newest page and stops at posts it already has.</p>
   </section>
 
-  <div class="stage">
-    <div class="card note">
-      <header><b>notes/Inbox/x-bookmarks-1990000000000000211.md</b></header>
-      <pre class="mono"><span class="dim">source_url:</span> https://x.com/example/status/1990000000000000211
-<span class="dim">tags:</span> [x-bookmark]
-<span class="dim">created:</span> 2026-12-05
+  <div class="feed-label"><b>X bookmarks</b> &middot; newest first</div>
 
-Thread: turn saved posts into notes you will read again.</pre>
-    </div>
+  <div class="card post new" style="top:76px">
+    <div class="who"><i class="av"></i><b>@example</b><span class="tag">new</span></div>
+    <div class="txt">Thread: turn saved posts into notes you will read again.</div>
+  </div>
+  <div class="card post new" style="top:186px">
+    <div class="who"><i class="av"></i><b>@sample_lab</b><span class="tag">new</span></div>
+    <div class="txt">Cost per read: a worked example for API budgets.</div>
+  </div>
 
-    <div class="card sync">
-      <header><b>twitter-extractor sync all</b><span class="end">daily run</span></header>
-      <table>
-        <tr><th>kind</th><th>pages</th><th>posts read</th><th>new</th><th>stopped</th></tr>
-        <tr><td>likes</td><td>1</td><td>10</td><td class="new">3</td><td><code>hit_known_watermark</code></td></tr>
-        <tr><td>bookmarks</td><td>1</td><td>10</td><td class="new">2</td><td><code>hit_known_watermark</code></td></tr>
-      </table>
-      <div class="total"><b>5 new posts</b> sent to the jsonl sink<span class="end">20 posts read</span></div>
-    </div>
+  <div class="mark"><span>hit_known_watermark</span></div>
+
+  <div class="card post known" style="top:322px">
+    <div class="who"><i class="av"></i><b>@demo_studio</b></div>
+    <div class="sk"></div><div class="sk"></div>
+  </div>
+  <div class="card post unread" style="top:416px">
+    <div class="who"><i class="av"></i>not read</div>
+    <div class="sk"></div><div class="sk"></div>
+  </div>
+  <div class="fade"></div>
+
+  <svg class="links" viewBox="0 0 1280 560" aria-hidden="true">
+    <path class="l" d="M880 120 C 916 120, 906 230, 936 230"/>
+    <path class="l soft" d="M880 230 C 906 230, 910 244, 936 244"/>
+    <path d="M928 224 L938 230 L928 236" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+
+  <div class="note-label"><b>notes/Inbox</b> &middot; Markdown sink</div>
+  <div class="card note">
+    <header>x-bookmarks-1990000000000000211.md</header>
+    <pre class="mono"><span class="url"><span class="k">source_url:</span> https://x.com/example/status/1990000000000000211</span><span class="k">author:</span> example
+<span class="k">tags:</span> [x-bookmark]<span class="body">Thread: turn saved posts into notes you will read again.</span></pre>
   </div>
 </body>
 </html>

@@ -1,0 +1,19 @@
+out_dir = ".."
+
+[[shots]]
+name = "sync-reads"
+url = "sync-reads.html"
+width = 1200
+height = 704
+themes = ["light", "dark"]
+formats = ["webp"]
+wait_ms = 300
+
+[[shots]]
+name = "pending"
+url = "pending.html"
+width = 1200
+height = 612
+themes = ["light", "dark"]
+formats = ["webp"]
+wait_ms = 300

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>pending bookmarks</title>
+<link rel="stylesheet" href="../hero/hero.css">
+<style>
+  :root { --accent: #0c7abf; }
+  @media (prefers-color-scheme: dark) { :root { --accent: #4fb0e8; } }
+  html, body { width: 1200px; height: 612px; }
+  .list { left: 48px; top: 40px; width: 720px; }
+  .list header { height: 46px; font-size: 15px; padding: 0 22px; }
+  .item { display: flex; align-items: center; gap: 14px; height: 46px; padding: 0 22px; border-top: 1px solid var(--rule); font-size: 15.5px; }
+  .item:first-of-type { border-top: 0; }
+  .item .who { width: 128px; flex: none; color: var(--ink-3); font-size: 14px; }
+  .item .t { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .item .s { flex: none; font-size: 13.5px; }
+  .item.p .s { color: var(--ink-3); }
+  .item .t { font-feature-settings: "cv11"; }
+  .item.p { box-shadow: inset 3px 0 0 var(--accent); }
+  .item.c { color: var(--ink-3); }
+  .item.c .s { font-family: var(--mono); font-size: 12.5px; color: var(--ink-3); }
+  .sum { left: 816px; top: 40px; width: 336px; padding: 26px 28px; }
+  .sum .big { font-size: 64px; font-weight: 700; letter-spacing: -0.03em; line-height: 1; color: var(--accent); }
+  .sum .lab { margin-top: 6px; font-size: 16px; color: var(--ink-2); }
+  .sum dl { margin-top: 22px; display: grid; grid-template-columns: 1fr auto; gap: 10px 0; font-size: 15px; color: var(--ink-2); }
+  .sum dt { font-family: var(--mono); font-size: 14px; color: var(--ink-3); }
+  .sum dd { text-align: right; font-weight: 600; color: var(--ink); }
+  .gate { left: 816px; top: 330px; width: 336px; padding: 22px 28px; }
+  .gate .cmd { font-family: var(--mono); font-size: 14.5px; font-weight: 600; }
+  .gate p { margin-top: 12px; font-size: 15px; line-height: 1.5; color: var(--ink-2); }
+  .gate p b { font-family: var(--mono); color: var(--ink); }
+  .sum { box-shadow: 0 0 0 2px var(--accent), 0 24px 48px -14px color-mix(in oklab, var(--accent) 40%, transparent); }
+</style></head>
+<body>
+  <div class="card list">
+    <header><b>Archived bookmarks</b><span class="end">newest first</span></header>
+    <div class="item p"><span class="who">@example</span><span class="t">Thread: turn saved posts into notes you will read again.</span><span class="s">no note</span></div>
+    <div class="item p"><span class="who">@sample_lab</span><span class="t">Cost per read: a worked example for API budgets.</span><span class="s">no note</span></div>
+    <div class="item p"><span class="who">@demo_studio</span><span class="t">Terminal tools that print JSON compose better.</span><span class="s">no note</span></div>
+    <div class="item p"><span class="who">@example_dev</span><span class="t">Reading list: storage engines, from logs to B-trees.</span><span class="s">no note</span></div>
+    <div class="item p"><span class="who">@sample_notes</span><span class="t">Weekly review template for saved links.</span><span class="s">no note</span></div>
+    <div class="item p"><span class="who">@example_ops</span><span class="t">Backups you never restore are not backups.</span><span class="s">no note</span></div>
+    <div class="item p"><span class="who">@example</span><span class="t">Design notes: how we keep sync jobs idempotent.</span><span class="s">no note</span></div>
+    <div class="item p"><span class="who">@sample_lab</span><span class="t">Measure before you cache: a short checklist.</span><span class="s">no note</span></div>
+    <div class="item c"><span class="who">@demo_studio</span><span class="t">Ten small Rust crates that do one thing well.</span><span class="s">x-bookmarks-…203.md</span></div>
+    <div class="item c"><span class="who">@example_dev</span><span class="t">A field guide to OAuth 2.0 PKCE for command-line tools.</span><span class="s">x-bookmarks-…202.md</span></div>
+    <div class="item c"><span class="who">@sample_notes</span><span class="t">How to structure a notes vault: Inbox, Ideas, Projects.</span><span class="s">x-bookmarks-…201.md</span></div>
+  </div>
+
+  <div class="card sum">
+    <div class="big">8</div>
+    <div class="lab">bookmarks have no note yet</div>
+    <dl><dt>bookmarks</dt><dd>11</dd><dt>covered</dt><dd>3</dd><dt>pending</dt><dd>8</dd></dl>
+  </div>
+
+  <div class="card gate">
+    <div class="cmd">pending --gate</div>
+    <p>Exits <b>0</b> when bookmarks wait for notes and <b>3</b> when none wait.</p>
+  </div>
+</body></html>
