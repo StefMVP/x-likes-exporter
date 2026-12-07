@@ -1,18 +1,11 @@
-<p align="center">
-  <img src="docs/readme/banner.png" alt="x-likes-exporter: keep your X likes and bookmarks in a local archive" width="100%">
-</p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/banner-dark.webp">
+  <img src="docs/readme/banner-light.webp" width="100%" alt="twitter-extractor sync all reads one page of 10 likes and 10 bookmarks, stops at known posts and sends 5 new posts to a JSONL sink, next to a Markdown note made from a bookmark">
+</picture>
 
-<p align="center">
-  <b>Sync your X likes and bookmarks to a local archive, and read as few posts as possible.</b><br>
-  One Rust binary. Import X archives at no API cost. Send new posts to JSONL, Markdown or your own script.
-</p>
+# x-likes-exporter
 
-<p align="center">
-  <img src="https://img.shields.io/badge/license-MIT-3dd68c?style=flat-square" alt="MIT license">
-  <img src="https://img.shields.io/badge/Rust-1.89%2B-f74c00?style=flat-square&logo=rust&logoColor=white" alt="Rust 1.89 or later">
-  <img src="https://img.shields.io/badge/X%20API-v2%2C%20OAuth%202.0%20PKCE-1f2328?style=flat-square&logo=x&logoColor=white" alt="X API v2 with OAuth 2.0 PKCE">
-  <img src="https://img.shields.io/badge/install-single%20binary-8e8e93?style=flat-square" alt="Single binary">
-</p>
+Sync your X likes and bookmarks to a local archive with one Rust binary. Import X archives at no API cost.
 
 <p align="center">
   <img src="docs/readme/demo.webp" alt="Import an archive, sync new posts, list pending bookmarks, export them as Markdown notes" width="100%">
@@ -54,7 +47,7 @@ The X API counts each post that you read, and the likes and bookmarks endpoints 
 
 ## Quick start
 
-You need [Rust](https://rustup.rs) 1.89 or later and an [X developer app](https://developer.x.com) with OAuth 2.0. Add the callback URL `http://127.0.0.1:8765/callback` to the app.
+You need [Rust](https://rustup.rs) 1.89 or later and an [X developer app](https://developer.x.com) with OAuth 2.0 (X API v2). Add the callback URL `http://127.0.0.1:8765/callback` to the app.
 
 ```sh
 cargo install --locked --git https://github.com/StefMVP/x-likes-exporter

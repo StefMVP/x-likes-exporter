@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>x-likes-exporter hero</title>
+<link rel="stylesheet" href="hero.css">
+<style>
+  :root { --accent: #c2410c; }
+  @media (prefers-color-scheme: dark) { :root { --accent: #f08a4b; } }
+  .sync { left: 48px; top: 64px; width: 600px; }
+  .sync table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .sync th { text-align: right; font-weight: 500; color: var(--ink-3); font-size: 12px; padding: 12px 18px 6px; }
+  .sync th:first-child, .sync th:last-child { text-align: left; }
+  .sync td { padding: 12px 18px; border-top: 1px solid var(--rule); text-align: right; font-variant-numeric: tabular-nums; color: var(--ink-2); }
+  .sync td:first-child { text-align: left; color: var(--ink); font-weight: 600; }
+  .sync td:last-child { text-align: left; }
+  .sync td.new { color: var(--accent); font-weight: 650; }
+  .sync td code { font-family: var(--mono); font-size: 13px; color: var(--ok); }
+  .total { display: flex; align-items: center; gap: 10px; padding: 12px 18px; border-top: 1px solid var(--rule); background: color-mix(in oklab, var(--accent) 6%, transparent); font-size: 14px; color: var(--ink-2); }
+  .total b { color: var(--ink); font-weight: 600; }
+  .total .end { margin-left: auto; font-family: var(--mono); font-size: 13px; color: var(--ink-3); }
+  .note { left: 112px; top: 292px; width: 560px; }
+  .note .mono { padding: 12px 18px; font-size: 13px; }
+</style>
+</head>
+<body>
+  <section class="copy">
+    <div class="mark"><i>x</i>x-likes-exporter</div>
+    <h1>Keep your X likes and bookmarks.</h1>
+    <p class="sub">Sync stops at posts it already has, so a daily run reads few paid posts.</p>
+    <div class="proof">
+      <div><b>10</b><span>posts on first page</span></div>
+      <div><b>100</b><span>post cap per run</span></div>
+      <div><b>0</b><span>API calls to import</span></div>
+    </div>
+  </section>
+
+  <div class="stage">
+    <div class="card note">
+      <header><b>notes/Inbox/x-bookmarks-1990000000000000211.md</b></header>
+      <pre class="mono"><span class="dim">source_url:</span> https://x.com/example/status/1990000000000000211
+<span class="dim">tags:</span> [x-bookmark]
+<span class="dim">created:</span> 2026-12-05
+
+Thread: turn saved posts into notes you will read again.</pre>
+    </div>
+
+    <div class="card sync">
+      <header><b>twitter-extractor sync all</b><span class="end">daily run</span></header>
+      <table>
+        <tr><th>kind</th><th>pages</th><th>posts read</th><th>new</th><th>stopped</th></tr>
+        <tr><td>likes</td><td>1</td><td>10</td><td class="new">3</td><td><code>hit_known_watermark</code></td></tr>
+        <tr><td>bookmarks</td><td>1</td><td>10</td><td class="new">2</td><td><code>hit_known_watermark</code></td></tr>
+      </table>
+      <div class="total"><b>5 new posts</b> sent to the jsonl sink<span class="end">20 posts read</span></div>
+    </div>
+  </div>
+</body>
+</html>
