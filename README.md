@@ -16,7 +16,7 @@ Sync your X likes and bookmarks to a local archive with one Rust binary. Import 
 - **Adapters.** Send each new post to a JSONL file, a Markdown note or a command of your choice.
 - **Automation gates.** `pending --gate` exits `0` when bookmarks wait for notes, and `3` when none wait.
 
-The X API counts each post that you read, and the likes and bookmarks endpoints have no `since_id`. A daily export that asks for 100 posts reads 100 posts, also when only 3 are new.
+The X API counts each post that you read, and the likes and bookmarks endpoints have no `since_id`. A daily export that asks for 100 posts reads 100 posts, even when only 3 are new.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/readme/sync-reads-dark.webp">
